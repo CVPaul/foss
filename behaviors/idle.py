@@ -1,0 +1,57 @@
+# 待机模式
+
+import time
+import random
+from display.faces import NORMAL
+import config
+
+
+def idle_handler(robot, elapsed_ms):
+    """
+    待机模式处理函数
+    
+    Args:
+        robot: Robot实例
+        elapsed_ms: 当前状态已持续时间(毫秒)
+    
+    Returns:
+        新状态或None
+    """
+    # 显示正常表情
+    if robot.animator.current_face != NORMAL:
+        robot.animator.show_face(NORMAL)
+    
+    # 随机眨眼
+    robot.animator.update_blink()
+    
+    # 偶尔轻微移动
+    if random.random() < 0.01:  # 1%概率
+        _small_movement(robot.motors)
+    
+    # 检查是否应该进入睡眠
+    if elapsed_ms > config.IDLE_TO_SLEEP_TIME * 1000:
+        return config.STATE_SLEEP
+    
+    return None
+
+
+def _small_movement(motors):
+    """轻微移动"""
+    direction = random.choice(['left', 'right', 'nod'])
+    duration = random.randint(50, 150)
+    
+    if direction == 'left':
+        motors.left.forward()
+        time.sleep_ms(duration)
+        motors.left.stop()
+    elif direction == 'right':
+        motors.right.forward()
+        time.sleep_ms(duration)
+        motors.right.stop()
+    else:
+        motors.nod_yes(duration)
+
+
+def on_enter_idle(robot):
+    """进入待机模式"""
+    robot.animator.show_face(NORMAL)
