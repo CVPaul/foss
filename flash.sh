@@ -49,6 +49,7 @@ python3 -m mpremote connect $PORT fs mkdir :drivers 2>/dev/null
 python3 -m mpremote connect $PORT fs mkdir :display 2>/dev/null
 python3 -m mpremote connect $PORT fs mkdir :behaviors 2>/dev/null
 python3 -m mpremote connect $PORT fs mkdir :utils 2>/dev/null
+python3 -m mpremote connect $PORT fs mkdir :web 2>/dev/null
 
 python3 -m mpremote connect $PORT fs cp boot.py :boot.py
 python3 -m mpremote connect $PORT fs cp config.py :config.py
@@ -69,6 +70,10 @@ python3 -m mpremote connect $PORT fs cp behaviors/sleep.py :behaviors/sleep.py
 
 python3 -m mpremote connect $PORT fs cp utils/__init__.py :utils/__init__.py
 python3 -m mpremote connect $PORT fs cp utils/state_machine.py :utils/state_machine.py
+python3 -m mpremote connect $PORT fs cp utils/wifi.py :utils/wifi.py
+python3 -m mpremote connect $PORT fs cp utils/web_server.py :utils/web_server.py
+
+python3 -m mpremote connect $PORT fs cp web/index.html :web/index.html
 
 echo ""
 echo "=== 完成! ==="
