@@ -22,7 +22,8 @@ from behaviors.sleep import sleep_handler, on_enter_sleep, on_exit_sleep
 
 # 导入工具
 from utils.state_machine import StateMachine
-
+from utils.wifi import connect
+from utils.web_server import WebServer
 
 class Robot:
     """桌面机器人主类"""
@@ -121,24 +122,68 @@ class Robot:
     
     def startup_animation(self):
         """启动动画"""
+        print("动画: Hello")
         self.display.fill(0)
-        self.display.text("Hello!", 40, 28)
+        self.display.text("Hello!", 40, 20)
+        self.display.text("(Init...)", 35, 40)
         self.display.show()
-        time.sleep(1)
+        time.sleep(2)
         
         # 显示开心表情
+        print("动画: Face Happy")
         self.animator.show_face(HAPPY)
-        self.motors.nod_yes(200)
-        time.sleep(0.5)
+        # 暂时注释掉电机动作，防止USB供电不足导致重启
+        # self.motors.nod_yes(200)
+        time.sleep(1)
         
         # 切换到正常表情
+        print("动画: Face Normal")
         self.animator.show_face(NORMAL)
+        time.sleep(1)
     
     def run(self):
         """主循环"""
         print("启动主循环...")
+        
+        # 确保电机停止
+        self.motors.stop()
+        
+        # 启动动画
         self.startup_animation()
         
+        # 连接 WiFi
+        self.display.fill(0)
+        self.display.text("Connecting...", 0, 0)
+        self.display.show()
+        
+        try:
+            self.ip, is_ap_mode = connect()
+            
+            # 启动 Web 服务器
+            self.web_server = WebServer()
+            self.web_server.start()
+            
+            # 更新显示
+            self.display.fill(0)
+            if is_ap_mode:
+                self.display.text("AP Mode:", 0, 0)
+                self.display.text("Wifi: Robot-Core", 0, 16)
+                self.display.text(f"IP: {self.ip}", 0, 32)
+            else:
+                self.display.text("WiFi Connected!", 0, 0)
+                self.display.text(f"IP: {self.ip}", 0, 16)
+                
+            self.display.show()
+            time.sleep(3)
+            
+        except Exception as e:
+            print(f"WiFi Error: {e}")
+            self.web_server = None
+            self.display.fill(0)
+            self.display.text("WiFi Error", 0, 0)
+            self.display.show()
+            time.sleep(2)
+
         # 进入待机模式
         on_enter_idle(self)
         
@@ -147,6 +192,10 @@ class Robot:
                 # 检查开关
                 if self.check_switch():
                     self.handle_switch_event()
+                
+                # 处理 Web 请求
+                if self.web_server:
+                    self.web_server.handle_request(self)
                 
                 # 更新状态机
                 self.sm.update()

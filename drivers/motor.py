@@ -20,13 +20,13 @@ class Motor:
     
     def forward(self):
         """正转"""
-        self.in1.value(1)
-        self.in2.value(0)
+        self.in1.value(0)
+        self.in2.value(1)
     
     def backward(self):
         """反转"""
-        self.in1.value(0)
-        self.in2.value(1)
+        self.in1.value(1)
+        self.in2.value(0)
     
     def stop(self):
         """停止(滑行)"""

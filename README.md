@@ -45,9 +45,32 @@ esptool.py --chip esp32c3 --port /dev/ttyUSB0 write_flash -z 0x0 esp32c3-micropy
 # 安装mpremote
 pip install --user mpremote
 
+# 修改 config.py 设置 WiFi 账号密码
+# WIFI_SSID = "your_wifi"
+# WIFI_PASSWORD = "your_password"
+
 # 上传所有文件
 mpremote connect /dev/ttyUSB0 cp -r . :
 ```
+
+## Web 控制面板
+
+机器人启动后会自动尝试连接配置的 WiFi：
+- **连接成功**：OLED 屏幕显示 `WiFi Connected!` 和 IP 地址
+- **连接失败**：自动开启热点模式，屏幕显示 `AP Mode: Robot-Core`，IP 为 `192.168.4.1`
+
+### 使用方法
+
+1. **连接网络**
+   - 如果显示 IP 地址（如 `192.168.1.x`）：确保手机/电脑连接同一 WiFi
+   - 如果显示 `AP Mode`：用手机连接名为 `Robot-Core` 的热点（无密码）
+
+2. **打开控制面板**
+   在浏览器输入屏幕显示的 IP 地址
+
+3. **控制功能**
+   - **方向控制**：前进、后退、左转、右转（按住移动，松开停止）
+   - **表情切换**：Normal、Happy、Sad、Angry、Sleep、Surprised
 
 ### 3. 运行
 
@@ -75,6 +98,8 @@ mpremote connect /dev/ttyUSB0 repl
 
 - `NORMAL` - 正常表情
 - `HAPPY` - 开心（眯眼微笑）
+- `SAD` - 悲伤
+- `ANGRY` - 生气
 - `SLEEPY` - 困倦（半闭眼）
 - `SLEEPING` - 睡眠（闭眼）
 - `SURPRISED` - 惊讶（大眼睛）
@@ -84,9 +109,9 @@ mpremote connect /dev/ttyUSB0 repl
 
 ```
 desktop_robot/
-├── boot.py              # 启动配置
+├── boot.py              # 启动配置（电机安全停止）
 ├── main.py              # 主程序
-├── config.py            # 配置文件
+├── config.py            # 配置文件（引脚、WiFi等）
 ├── drivers/
 │   ├── ssd1306.py       # OLED驱动
 │   └── motor.py         # 电机驱动
@@ -97,8 +122,12 @@ desktop_robot/
 │   ├── idle.py          # 待机模式
 │   ├── explore.py       # 探索模式
 │   └── sleep.py         # 睡眠模式
-└── utils/
-    └── state_machine.py # 状态机
+├── utils/
+│   ├── state_machine.py # 状态机
+│   ├── wifi.py          # WiFi连接/热点模块
+│   └── web_server.py    # HTTP服务器
+└── web/
+    └── index.html       # 控制面板页面
 ```
 
 ## 自定义
@@ -128,11 +157,10 @@ MY_FACE = Face(
 
 ### 添加新行为
 
-1. 在 `behaviors/` 创建新文件
-2. 实现 `handler(robot, elapsed_ms)` 函数
-3. 在 `main.py` 中注册到状态机
-
-## 后续扩展
+- [x] WiFi 远程控制（Web 控制面板）
+- [ ] 麦克风（语音识别）
+- [ ] 摄像头（人脸检测）
+- [ ] 蓝牙手机 展
 
 预留接口，方便后续添加：
 - 麦克风（语音识别）

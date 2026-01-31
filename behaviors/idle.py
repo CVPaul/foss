@@ -17,16 +17,17 @@ def idle_handler(robot, elapsed_ms):
     Returns:
         新状态或None
     """
-    # 显示正常表情
-    if robot.animator.current_face != NORMAL:
-        robot.animator.show_face(NORMAL)
+    # 只有非手动模式时才自动切换表情
+    if not getattr(robot, 'manual_face', False):
+        if robot.animator.current_face != NORMAL:
+            robot.animator.show_face(NORMAL)
     
     # 随机眨眼
     robot.animator.update_blink()
     
-    # 偶尔轻微移动
-    if random.random() < 0.01:  # 1%概率
-        _small_movement(robot.motors)
+    # 禁用随机移动，避免干扰手动控制
+    # if random.random() < 0.01:
+    #     _small_movement(robot.motors)
     
     # 检查是否应该进入睡眠
     if elapsed_ms > config.IDLE_TO_SLEEP_TIME * 1000:

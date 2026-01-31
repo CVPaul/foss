@@ -120,6 +120,22 @@ CURIOUS_RIGHT = Face(
     name='curious_right'
 )
 
+# 悲伤表情
+SAD = Face(
+    left_eye=Eye(width=20, height=20, lid_top=0.4, shape='ellipse'),
+    right_eye=Eye(width=20, height=20, lid_top=0.4, shape='ellipse'),
+    mouth=Mouth(width=20, height=4, curve=-4),
+    name='sad'
+)
+
+# 生气表情
+ANGRY = Face(
+    left_eye=Eye(width=20, height=18, lid_top=0.3),
+    right_eye=Eye(width=20, height=18, lid_top=0.3),
+    mouth=Mouth(width=20, height=4, curve=-2),
+    name='angry'
+)
+
 # 所有表情列表
-ALL_FACES = [NORMAL, HAPPY, SLEEPY, SLEEPING, SURPRISED, BLINK, 
+ALL_FACES = [NORMAL, HAPPY, SAD, ANGRY, SLEEPY, SLEEPING, SURPRISED, BLINK, 
              CURIOUS_LEFT, CURIOUS_RIGHT]

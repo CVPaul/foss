@@ -36,3 +36,8 @@ IDLE_TO_SLEEP_TIME = 60    # 待机多久进入睡眠(秒)
 STATE_IDLE = 0      # 待机
 STATE_EXPLORE = 1   # 探索
 STATE_SLEEP = 2     # 睡眠
+
+# ============ WiFi 配置 ============
+WIFI_SSID = "ChinaNet-NuTM"      # 请修改为你的WiFi名称
+WIFI_PASSWORD = "4vk537g6"  # 请修改为你的WiFi密码
+WEB_PORT = 80
