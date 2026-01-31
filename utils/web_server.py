@@ -52,6 +52,8 @@ class WebServer:
                     self.handle_move(conn, path, robot)
                 elif path.startswith('/api/face'):
                     self.handle_face(conn, path, robot)
+                elif path.startswith('/api/explore'):
+                    self.handle_explore(conn, path, robot)
                 else:
                     self.send_response(conn, 404, "Not Found")
                     
@@ -136,5 +138,33 @@ class WebServer:
                 self.send_response(conn, 200, "OK")
             else:
                 self.send_response(conn, 400, "Unknown Face")
+        except Exception as e:
+            self.send_response(conn, 500, str(e))
+
+    def handle_explore(self, conn, path, robot):
+        """处理探索模式指令"""
+        import config
+        from behaviors.explore import on_enter_explore
+        from behaviors.idle import on_enter_idle
+        
+        try:
+            query = path.split('?')[1]
+            params = dict(p.split('=') for p in query.split('&'))
+            action = params.get('action')
+            
+            if action == 'start':
+                # 进入探索模式
+                robot.manual_face = False
+                robot.sm.change_state(config.STATE_EXPLORE)
+                on_enter_explore(robot)
+                self.send_response(conn, 200, "Explore Started")
+            elif action == 'stop':
+                # 停止探索，回到待机
+                robot.motors.stop()
+                robot.sm.change_state(config.STATE_IDLE)
+                on_enter_idle(robot)
+                self.send_response(conn, 200, "Explore Stopped")
+            else:
+                self.send_response(conn, 400, "Unknown Action")
         except Exception as e:
             self.send_response(conn, 500, str(e))
