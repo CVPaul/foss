@@ -38,6 +38,6 @@ STATE_EXPLORE = 1   # 探索
 STATE_SLEEP = 2     # 睡眠
 
 # ============ WiFi 配置 ============
-WIFI_SSID = "ChinaNet-NuTM"      # 请修改为你的WiFi名称
-WIFI_PASSWORD = "4vk537g6"  # 请修改为你的WiFi密码
+WIFI_SSID = "YOUR_WIFI_SSID"      # 请修改为你的WiFi名称
+WIFI_PASSWORD = "YOUR_WIFI_PASSWORD"  # 请修改为你的WiFi密码
 WEB_PORT = 80
