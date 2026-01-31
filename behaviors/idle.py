@@ -17,6 +17,14 @@ def idle_handler(robot, elapsed_ms):
     Returns:
         新状态或None
     """
+    # 检查手动表情是否超时
+    if getattr(robot, 'manual_face', False):
+        timeout = getattr(robot, 'manual_face_timeout', 0)
+        if time.ticks_diff(time.ticks_ms(), timeout) > 0:
+            # 超时，恢复正常表情
+            robot.manual_face = False
+            robot.animator.show_face(NORMAL)
+    
     # 只有非手动模式时才自动切换表情
     if not getattr(robot, 'manual_face', False):
         if robot.animator.current_face != NORMAL:

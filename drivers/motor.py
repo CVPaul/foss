@@ -14,19 +14,20 @@ class Motor:
             pin_in1: IN1引脚号 (正转)
             pin_in2: IN2引脚号 (反转)
         """
-        self.in1 = Pin(pin_in1, Pin.OUT)
-        self.in2 = Pin(pin_in2, Pin.OUT)
+        # 交换引脚以修正方向
+        self.in1 = Pin(pin_in2, Pin.OUT)
+        self.in2 = Pin(pin_in1, Pin.OUT)
         self.stop()
     
     def forward(self):
         """正转"""
-        self.in1.value(0)
-        self.in2.value(1)
+        self.in1.value(1)
+        self.in2.value(0)
     
     def backward(self):
         """反转"""
-        self.in1.value(1)
-        self.in2.value(0)
+        self.in1.value(0)
+        self.in2.value(1)
     
     def stop(self):
         """停止(滑行)"""

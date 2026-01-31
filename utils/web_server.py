@@ -133,8 +133,9 @@ class WebServer:
             
             if face_name in faces:
                 robot.animator.show_face(faces[face_name])
-                # 设置手动模式标志，防止 idle_handler 覆盖表情
+                # 设置手动模式标志和超时时间
                 robot.manual_face = True
+                robot.manual_face_timeout = time.ticks_add(time.ticks_ms(), 5000)  # 5秒后恢复
                 self.send_response(conn, 200, "OK")
             else:
                 self.send_response(conn, 400, "Unknown Face")
